@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Giới thiệu bản thân</title>
+
+
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+        
+      font-family: 'Quicksand', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fde2e4, #e0f4ff);
+      color: #444;
+      min-height: 100vh;
+    }
+
+  
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#ffffff55 1px, transparent 1px);
+      background-size: 20px 20px;
+      z-index: -1;
+    }
+
+    /* ================= HEADER ================= */
+    .header {
+      background-color: #ffd6e0;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 6px dashed #ffafcc;
+    }
+
+    .header-title {
+      font-size: 38px;
+      color: #6a4c93;
+      font-weight: 600;
+    }
+
+    .header-subtitle {
+      font-size: 18px;
+      margin-top: 10px;
+      color: #7b2cbf;
+    }
+
+    /* ================= NAV ================= */
+    .nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background-color: #cdb4db;
+      padding: 15px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: white;
+      background-color: #9d4edd;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      background-color: #7b2cbf;
+      transform: scale(1.1);
+    }
+
+    /* ================= MAIN ================= */
+    .main {
+      padding: 40px 8%;
+    }
+
+    /* ================= SECTION ================= */
+    .section {
+      background-color: #ffffffcc;
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+      animation: fadeUp 0.8s ease;
+      transition: 0.3s;
+    }
+
+    .section:hover {
+      transform: translateY(-6px);
+    }
+
+    .section-title {
+      font-size: 28px;
+      color: #ff6f91;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .section-text {
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    /* ================= FLEX ================= */
+    .flex-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .flex-item {
+      flex: 1 1 220px;
+      background-color: #bde0fe;
+      padding: 24px;
+      border-radius: 20px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .flex-item:hover {
+      transform: scale(1.06);
+      background-color: #ffcdb2;
+    }
+
+    .flex-title {
+      font-size: 20px;
+      color: #3a86ff;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    /* ================= SKILLS ================= */
+    .skills-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .skill-item {
+      background-color: #ffc8dd;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .skill-item::before {
+      content: "⭐ ";
+    }
+
+    /* ================= CONTACT ================= */
+    .contact-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-input {
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #ffafcc;
+      font-family: inherit;
+    }
+
+    .contact-input:focus {
+      outline: none;
+      border-color: #ff5d8f;
+      box-shadow: 0 0 12px #ffafcc;
+    }
+
+    .contact-button {
+      padding: 12px;
+      border-radius: 20px;
+      border: none;
+      background-color: #ffafcc;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .contact-button:hover {
+      background-color: #ff8fab;
+    }
+
+    .contact-button:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background-color: #cdb4db;
+      padding: 20px;
+      text-align: center;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .footer:hover {
+      letter-spacing: 2px;
+    }
+
+  
+    /* ================= ANIMATION ================= */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      .header-title {
+        font-size: 28px;
+      }
+
+      .main {
+        padding: 20px;
+      }
+
+      .nav {
+        flex-direction: column;
+      }
+    }
+
+    /* ================= EXTRA CLASS ================= */
+    .text-center { text-align: center; }
+    .text-pink { color: #ff5d8f; }
+    .bg-soft { background-color: #fff0f3; }
+    .rounded-xl { border-radius: 30px; }
+    .shadow-soft { box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <h1 class="header-title">🌷 Xin chàoooo, mình là học sinh lớp 8 🌷</h1>
+    <p class="header-subtitle">Website giới thiệu bản thân – tự code</p>
+  </header>
+
+  <nav class="nav">
+    <a class="nav-link" href="#about">Giới thiệu</a>
+    <a class="nav-link" href="#hobby">Sở thích</a>
+    <a class="nav-link" href="#skills">Kỹ năng</a>
+    <a class="nav-link" href="#contact">Liên hệ</a>
+
+    <button id="theme-toggle" class="nav-link" style="border:none; cursor:pointer;">
+  🌙 Đổi màu
+</button>
+
+  </nav>
+
+  <main class="main">
+
+    <section class="section" id="about">
+      <h2 class="section-title">✨ Về mình ✨</h2>
+      <p class="section-text">
+        Mình là học sinh lớp 8, thích lập trình web, mê Toán – Lý – Anh
+        và hay nghe nhạc khi học bài. Mục tiêu là code ngày càng xịn hơn 💻💖
+      </p>
+    </section>
+
+    <section class="section" id="hobby">
+      <h2 class="section-title">🎧 Sở thích 🎧</h2>
+      <div class="flex-container">
+        <div class="flex-item">
+          <h3 class="flex-title">💻 Lập trình</h3>
+          <p>HTML, CSS, Flexbox, Bootstrap</p>
+        </div>
+        <div class="flex-item">
+          <h3 class="flex-title">📚 Học tập</h3>
+          <p>Toán – Lý – Anh</p>
+        </div>
+        <div class="flex-item">
+          <h3 class="flex-title">🎶 Nghe nhạc</h3>
+          <p>Lofi, chill, pop nhẹ</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <h2 class="section-title">🧠 Kỹ năng 🧠</h2>
+      <ul class="skills-list">
+        <li class="skill-item">HTML cơ bản</li>
+        <li class="skill-item">CSS + Flexbox</li>
+        <li class="skill-item">Tự học tốt</li>
+        <li class="skill-item">Tư duy logic</li>
+        <li class="skill-item">JavaScript cơ bản hihi</li>
+      </ul>
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="section-title">📬 Liên hệ 📬</h2>
+      <div class="contact-box">
+        <input class="contact-input" type="text" placeholder="Tên của bạn">
+        <input class="contact-input" type="email" placeholder="Email">
+        <textarea class="contact-input" rows="4" placeholder="Lời nhắn"></textarea>
+        <button class="contact-button">Gửi nè ✨</button>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer">
+    💖 Made with HTML & CSS 💖
+  </footer>
+
+  <script>
+    console.log("Chào Dinh, JS đã chạy!");
+// --- PHẦN 1: DARK MODE ---
+const themeBtn = document.getElementById('theme-toggle');
+
+themeBtn.addEventListener('click', function() {
+    // toggle() là một hàm cực hay: nếu chưa có class thì nó thêm, có rồi thì nó xóa
+    document.body.classList.toggle('dark-theme');
+    
+    // Đổi chữ trên nút cho xịn
+    if (document.body.classList.contains('dark-theme')) {
+        themeBtn.innerText = "☀️ Chế độ sáng";
+    } else {
+        themeBtn.innerText = "🌙 Chế độ tối";
+    }
+});
+
+
+// --- PHẦN 2: CHECK TRỐNG LIÊN HỆ ---
+const sendBtn = document.querySelector('.contact-button');
+const emailInput = document.querySelector('input[type="email"]');
+const messageInput = document.querySelector('textarea');
+
+sendBtn.addEventListener('click', function() {
+    // Lấy giá trị (Value) từ các ô nhập
+    const emailValue = emailInput.value.trim(); 
+    const messageValue = messageInput.value.trim();
+
+    // Kiểm tra nếu một trong hai bị trống
+    if (emailValue === "" || messageValue === "") {
+        alert("Bạn ơi, đừng để trống Tên, Email hoặc Lời nhắn nha! 🌸");  
+      
+    } else {
+        alert("Cảm ơn bạn! Tin nhắn đã được 'bay' đi rồi nè ✨");
+        emailInput.style.borderColor = "#ffafcc";
+        messageInput.style.borderColor = "#ffafcc";
+    }
+});
+
+const hour = new Date().getHours(); 
+let greeting = "";
+
+if (hour < 12) greeting = "Chào buổi sáng! ☀️";
+else if (hour < 18) greeting = "Chào buổi chiều! 🌤️";
+else greeting = "Chào buổi tối! 🌙";
+
+document.querySelector('.header-title').innerText = greeting + " Mình là học sinh lớp 8";
+  </script>
+
+</body>
+</html>
